@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SHAXZOD BEK</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+          Cantarell, sans-serif;
+        overflow: hidden;
+      }
+
+      .liquid-container {
+        position: relative;
+        perspective: 1000px;
+      }
+
+      .liquid-window {
+        position: relative;
+        width: min(700px, 90vw);
+        height: min(350px, 45vw);
+        max-width: 90%;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 180, 216, 0.3) 0%,
+          rgba(0, 119, 182, 0.3) 100%
+        );
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        border-radius: 60% 40% 30% 70% / 50% 60% 40% 50%;
+        padding: clamp(20px, 5vw, 40px);
+        box-shadow:
+          0 8px 32px 0 rgba(31, 38, 135, 0.37),
+          inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        animation:
+          liquidMorphBorder 8s ease-in-out infinite,
+          float 6s ease-in-out infinite;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      @media (max-width: 768px) {
+        .liquid-window {
+          width: 90vw;
+          height: 60vw;
+          min-height: 400px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .liquid-window {
+          width: 95vw;
+          height: 70vw;
+          min-height: 450px;
+          padding: 20px;
+        }
+      }
+
+      .liquid-window:hover {
+        transform: scale(1.05) translateY(-10px);
+        box-shadow:
+          0 20px 60px 0 rgba(31, 38, 135, 0.5),
+          inset 0 1px 0 0 rgba(255, 255, 255, 0.4);
+      }
+
+      .liquid-window::before {
+        content: "";
+        position: absolute;
+        top: -3px;
+        left: -3px;
+        right: -3px;
+        bottom: -3px;
+        background: linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.5),
+          rgba(0, 180, 216, 0.3),
+          rgba(255, 255, 255, 0.5)
+        );
+        border-radius: 60% 40% 30% 70% / 50% 60% 40% 50%;
+        z-index: -1;
+        animation:
+          liquidGlow 3s ease-in-out infinite,
+          liquidMorphBorder 8s ease-in-out infinite;
+        filter: blur(15px);
+      }
+
+      .liquid-window::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 60% 40% 30% 70% / 50% 60% 40% 50%;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.2) 0%,
+          rgba(255, 255, 255, 0) 50%,
+          rgba(255, 255, 255, 0.1) 100%
+        );
+        animation:
+          shimmer 3s ease-in-out infinite,
+          liquidMorphBorder 8s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .content {
+        position: relative;
+        z-index: 1;
+        color: white;
+        text-align: center;
+      }
+
+      h1 {
+        font-size: clamp(1.8rem, 5vw, 2.5rem);
+        font-weight: 700;
+        margin-bottom: clamp(15px, 3vw, 20px);
+        background: linear-gradient(135deg, #fff, #e0e7ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      p {
+        font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: clamp(20px, 4vw, 30px);
+      }
+
+      .liquid-button {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 20px;
+        padding: clamp(12px, 3vw, 15px) clamp(30px, 6vw, 40px);
+        color: white;
+        font-size: clamp(0.9rem, 2vw, 1rem);
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .liquid-button:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .liquid-button:active {
+        transform: translateY(0);
+      }
+
+      @keyframes liquidMorphBorder {
+        0%,
+        100% {
+          border-radius: 60% 40% 30% 70% / 50% 60% 40% 50%;
+        }
+        25% {
+          border-radius: 40% 60% 70% 30% / 60% 40% 60% 40%;
+        }
+        50% {
+          border-radius: 70% 30% 40% 60% / 40% 50% 60% 50%;
+        }
+        75% {
+          border-radius: 30% 70% 60% 40% / 50% 40% 50% 60%;
+        }
+      }
+
+      @keyframes liquidGlow {
+        0%,
+        100% {
+          opacity: 0.5;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.8;
+          transform: scale(1.05);
+        }
+      }
+
+      @keyframes shimmer {
+        0% {
+          background-position: -200% 0;
+        }
+        100% {
+          background-position: 200% 0;
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      /* Particle effects */
+      .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 50%;
+        animation: particleFloat 8s ease-in-out infinite;
+      }
+
+      .particle:nth-child(1) {
+        left: 10%;
+        animation-delay: 0s;
+      }
+      .particle:nth-child(2) {
+        left: 30%;
+        animation-delay: 1s;
+      }
+      .particle:nth-child(3) {
+        left: 50%;
+        animation-delay: 2s;
+      }
+      .particle:nth-child(4) {
+        left: 70%;
+        animation-delay: 3s;
+      }
+      .particle:nth-child(5) {
+        left: 90%;
+        animation-delay: 4s;
+      }
+
+      @keyframes particleFloat {
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+          opacity: 0;
+        }
+        50% {
+          transform: translateY(-100px) scale(1.5);
+          opacity: 1;
+        }
+      }
+
+      /* Reduce motion for mobile and accessibility */
+      @media (max-width: 768px) {
+        .liquid-window {
+          animation: liquidMorphBorder 10s ease-in-out infinite;
+        }
+
+        .particle {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .liquid-window,
+        .liquid-window::before,
+        .liquid-window::after,
+        .particle {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="liquid-container">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+
+      <div class="liquid-window">
+        <div class="content">
+          <h1>salom 7-G</h1>
+          <h1>SHAXZOD SILA</h1>
+          <p></p>
+          <button class="liquid-button">Get Started</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Add interactive tilt effect (desktop only)
+      const liquidWindow = document.querySelector(".liquid-window");
+
+      // Check if device is touch-enabled
+      const isTouchDevice =
+        "ontouchstart" in window || navigator.maxTouchPoints > 0;
+
+      if (!isTouchDevice) {
+        liquidWindow.addEventListener("mousemove", (e) => {
+          const rect = liquidWindow.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+
+          const rotateX = (y - centerY) / 20;
+          const rotateY = (centerX - x) / 20;
+
+          liquidWindow.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+        });
+
+        liquidWindow.addEventListener("mouseleave", () => {
+          liquidWindow.style.transform = "";
+        });
+      }
+    </script>
+  </body>
+</html>
